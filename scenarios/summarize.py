@@ -12,9 +12,12 @@ from urllib.parse import parse_qs
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("directory", type=Path)
 parser.add_argument("--window", type=int, default=900, help="Window length in seconds")
+parser.add_argument("--duration", type=int, help="Scheduled duration, in seconds")
 args = parser.parse_args()
 if args.window <= 0:
     parser.error("--window must be positive")
+if args.duration is not None and args.duration <= 0:
+    parser.error("--duration must be positive")
 
 first = None
 intervals = defaultdict(lambda: defaultdict(list))
@@ -31,6 +34,8 @@ with (args.directory / "metrics.csv").open(encoding="utf-8", newline="") as samp
         if first is None:
             first = timestamp
         elapsed = max(0, timestamp - first)
+        if args.duration is not None:
+            elapsed = min(elapsed, args.duration - 1)
         if not row.get("scenario"):
             continue  # Exclude the final separate availability probe.
         values = intervals[elapsed // args.window]
@@ -40,7 +45,7 @@ with (args.directory / "metrics.csv").open(encoding="utf-8", newline="") as samp
             continue
         values[metric, name].append(value)
 
-writer = csv.writer(sys.stdout)
+writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow([
     "window_start_s", "transaction", "completed", "errors", "error_percent", "p95_ms",
     "http_requests_in_window", "http_errors_in_window", "drops_in_window",

@@ -5,5 +5,5 @@
 Для повторного расчёта интервалов из CSV k6 используйте команду из корня репозитория.
 
 ```bash
-python3 scenarios/summarize.py .local/results/<прогон> --window 900 > intervals.csv
+python3 scenarios/summarize.py .local/results/<прогон> --window 900 --duration 5400 > intervals.csv
 ```

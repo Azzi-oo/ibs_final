@@ -20,7 +20,7 @@ if args.interval < 2:
     parser.error("--interval must be at least 2 seconds")
 
 with open(args.output, "x", newline="", encoding="utf-8") as output:
-    writer = csv.DictWriter(output, fieldnames=FIELDS)
+    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
     try:
         while True:

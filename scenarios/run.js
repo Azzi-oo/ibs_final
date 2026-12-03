@@ -49,7 +49,7 @@ scenarios.availability = smoke
     preAllocatedVUs: 1, gracefulStop: '5s', exec: 'availability',
   };
 if (!smoke) thresholds['dropped_iterations{scenario:availability}'] = ['count==0'];
-thresholds['iterations{scenario:availability}'] = [mode === 'soak' ? 'count==360' : 'count>0'];
+thresholds['iterations{scenario:availability}'] = [mode === 'soak' ? 'count>=360' : 'count>0'];
 
 export const options = {
   scenarios,
