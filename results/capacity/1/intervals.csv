@@ -1,0 +1,4 @@
+window_start_s,transaction,completed,errors,error_percent,p95_ms,http_requests_in_window,http_errors_in_window,drops_in_window,availability_samples_in_window,availability_failures_in_window
+0,_UC01_Просмотр_каталога,73,0,0.0,585.2,231,0,0,9,0
+0,_UC02_Поиск_товаров,37,0,0.0,262.2,231,0,0,9,0
+0,_UC03_Регистрация_и_вход,13,0,0.0,2746.4,231,0,0,9,0

@@ -1,0 +1,4 @@
+2026-12-03T08:04:35Z Soak finished; restarting both Tomcats without load before capacity series, keeping the database and deployment configuration.
+2026-12-03T08:07:01Z Both APIs returned HTTP 200 after restart.
+2026-12-03T08:11:41Z The post-soak 10 operations/s step ended with endpoint loss and OOM in aos-loadtest-main. Restarting the full stack without removing volumes before the 5 operations/s step.
+2026-12-03T08:13:37Z Main catalog and account health endpoints returned HTTP 200; database volume retained.

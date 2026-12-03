@@ -1,0 +1,5 @@
+operations_per_second,k6_exit_code
+10,99
+5,99
+2,99
+1,99
