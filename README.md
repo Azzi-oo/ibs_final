@@ -8,7 +8,7 @@
 
 ## Развёртывание
 
-Нужны Git, Docker с Compose 2.24.4 или новее, k6 2.0 и Python 3. Официальные образы рассчитаны на Linux amd64. На Apple Silicon Docker Desktop должен поддерживать запуск amd64-контейнеров.
+Нужны Git, Docker с Compose 2.24.4 или новее, k6 2.0, curl и Python 3. Официальные образы рассчитаны на Linux amd64. На Apple Silicon Docker Desktop должен поддерживать запуск amd64-контейнеров.
 
 ```bash
 ./deploy/aos.sh pull

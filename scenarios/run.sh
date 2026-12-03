@@ -32,5 +32,5 @@ exit_code=$?
 set -e
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$destination/end-utc.txt"
 printf '%s\n' "$exit_code" > "$destination/k6-exit-code.txt"
-cat "$destination/k6.log"
+tail -n 12 "$destination/k6.log"
 exit "$exit_code"

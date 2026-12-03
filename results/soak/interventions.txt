@@ -1,0 +1,10 @@
+2026-12-03T07:27:48Z Manual restart of aos-loadtest-main after OOM killed Tomcat; container PID 1 survived.
+2026-12-03T07:30:27Z Catalog API did not recover within the readiness wait.
+2026-12-03T07:31:07Z Manual restart of aos-loadtest-account after both HTTP endpoints timed out following main restart.
+2026-12-03T07:31:46Z Account API ready; restarting aos-loadtest-main after its second OOM.
+2026-12-03T07:32:44Z Both service APIs did not return HTTP 200 within the readiness wait.
+2026-12-03T07:35:05Z Catalog API did not recover within the staged readiness wait.
+2026-12-03T07:35:50Z Resource monitor resumed after docker inspect timed out; k6 was unaffected.
+2026-12-03T07:41:18Z After OOM affected both JVMs, stopped both Tomcat containers for coordinated recovery. PostgreSQL remained running.
+2026-12-03T07:41:51Z Account API returned HTTP 200 after coordinated recovery.
+2026-12-03T07:46:19Z Catalog API did not recover within the coordinated readiness wait.
