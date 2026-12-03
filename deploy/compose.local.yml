@@ -1,0 +1,52 @@
+services:
+  postgresql:
+    container_name: aos-loadtest-db
+    platform: linux/amd64
+    ports: !reset []
+    networks:
+      default:
+        aliases:
+          - aosql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "aos", "-d", "aos"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  tomcat_6:
+    container_name: aos-loadtest-main
+    networks:
+      default:
+        aliases:
+          - aos-main
+    platform: linux/amd64
+    ports: !override
+      - "127.0.0.1:8080:8080"
+    depends_on: !override
+      postgresql:
+        condition: service_healthy
+    environment:
+      MAIN_IP: aos-main
+      MAIN_PORT: "8080"
+      ACCOUNT_IP: aos-account
+      ACCOUNT_PORT: "8080"
+      POSTGRES_IP: postgresql
+      POSTGRES_PORT: "5432"
+  tomcat_account:
+    container_name: aos-loadtest-account
+    networks:
+      default:
+        aliases:
+          - aos-account
+    platform: linux/amd64
+    ports: !override
+      - "127.0.0.1:8081:8080"
+    depends_on: !override
+      postgresql:
+        condition: service_healthy
+    environment:
+      MAIN_IP: aos-main
+      MAIN_PORT: "8080"
+      ACCOUNT_IP: aos-account
+      ACCOUNT_PORT: "8080"
+      POSTGRES_IP: postgresql
+      POSTGRES_PORT: "5432"

@@ -1,0 +1,23 @@
+{
+  "products": [
+    { "categoryId": 1, "productId": 9 },
+    { "categoryId": 2, "productId": 15 },
+    { "categoryId": 3, "productId": 16 },
+    { "categoryId": 4, "productId": 20 },
+    { "categoryId": 5, "productId": 29 }
+  ],
+  "queries": ["hp", "laptop", "mouse", "tablet", "speaker"],
+  "account": {
+    "firstName": "Load",
+    "lastName": "Test",
+    "country": "UNITED_STATES_US",
+    "address": "1 Test Lane",
+    "cityName": "Test City",
+    "stateProvince": "CA",
+    "zipcode": "90001",
+    "phoneNumber": "2025550142",
+    "allowOffersPromotion": false,
+    "accountType": "USER",
+    "aobUser": false
+  }
+}

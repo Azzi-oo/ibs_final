@@ -1,0 +1,13 @@
+Host: Apple M3 (arm64), 8 GiB RAM
+macOS: 14.6 (23G80)
+Docker Engine: 29.4.0 (Linux aarch64 guest)
+Docker VM: 8 vCPU, 4108828672 bytes RAM
+Docker Compose: 5.1.2
+Container platform: linux/amd64, Docker Desktop with Rosetta
+PostgreSQL: 11.20
+k6: 2.0.0 (darwin/arm64)
+Upstream AOS Compose revision: 2f87b4e177df62d80e57a9d0ff288c0b2836a2fb
+Images:
+  advantageonlineshopping/aos-main-app@sha256:555530855ceb258ae531154d33f05dd7fa0128cf3bd4fd13c9040bdf63b9c497
+  advantageonlineshopping/aos-accountservice@sha256:b084b52cc733ff9d329a606f2cca45c58072c671ca620e2fbd08120fb09afc3c
+  advantageonlineshopping/aos-postgres@sha256:2b9ae85171265d81ee75b28659a992e837cfc539a2fc8b0c19b276c52db10eb1
